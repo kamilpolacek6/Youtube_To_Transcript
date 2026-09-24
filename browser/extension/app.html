@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ytt — YouTube → přepis a shrnutí</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="boot.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="app.html" aria-label="ytt — úvod"><span class="brand-icon" aria-hidden="true">▶</span> ytt<span class="brand-detail">YouTube → přepis</span></a><span class="local-label">Přepis u tebe · shrnutí přes Codex</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">Z VIDEA K PODSTATĚ</p><h1>Z videa rovnou<br> k podstatě.</h1><p>Přepis, shrnutí a zpětná vazba. Bez ručního přesouvání souborů.</p></section>
+    <aside id="startup-notice" class="startup-notice" role="status"><p id="startup-message">Pro získání přepisu otevři ytt přes ikonu nainstalovaného rozšíření v prohlížeči. Samotný soubor app.html ani náhled v Codexu přepis spustit neumí.</p><a id="setup-link" href="#setup">Jak rozšíření spustit</a></aside>
+    <div class="workspace">
+      <section class="card controls" aria-labelledby="source-title">
+        <div class="section-heading"><span class="step">01</span><h2 id="source-title">Vyber video</h2></div>
+        <form id="request-form">
+          <fieldset id="inputs">
+            <label for="url">Odkaz na YouTube</label><input id="url" name="url" type="text" required maxlength="4096" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…">
+            <p class="hint">Ikona ytt převezme adresu otevřeného videa. Pak stačí kliknout na Přepsat a shrnout.</p>
+            <label for="description">Popis <span class="optional">volitelné</span></label>
+            <textarea id="description" name="description" rows="4" maxlength="4000" aria-describedby="description-hint" placeholder="Např. Shrň video do 5 bodů a zaměř se na praktická doporučení."></textarea>
+            <p id="description-hint" class="hint">Požadavky pro AI k tomuto videu (max. 4 000 znaků). Prázdné pole použije běžné shrnutí a zpětnou vazbu. Pro nově otevřené video se popis nepřenáší.</p>
+            <label for="lang">Jazyk titulků <span class="optional">volitelné</span></label><input id="lang" name="lang" maxlength="100" placeholder="Automaticky · přednost cs, sk, en" autocomplete="off">
+            <p class="hint">Pro konkrétní jazyk napiš například <b>cs</b> nebo <b>en</b>.</p>
+            <details><summary>Další možnosti</summary><div class="advanced">
+            <label for="format">Formát pro samostatný přepis</label><select id="format" name="format"><option value="txt">Text s časovými značkami</option><option value="prompt">Zadání pro AI + časové značky</option><option value="prose">Plynulý text</option><option value="srt">Titulky SRT</option><option value="json">Strukturovaný JSON</option></select>
+
+              <label for="cookies">Přihlášení přes cookies prohlížeče</label><select id="cookies"><option value="">Bez cookies</option><option value="firefox">Firefox</option><option value="chrome">Chrome</option><option value="chromium">Chromium</option><option value="edge">Edge</option><option value="brave">Brave</option><option value="vivaldi">Vivaldi</option><option value="opera">Opera</option><option value="safari">Safari</option></select>
+              <p class="hint">Pomůže, pokud YouTube vyžaduje přihlášení. Lokální nástroj přečte cookies z vybraného prohlížeče a použije je při přístupu k YouTube.</p>
+              <label class="checkbox"><input id="whisper" type="checkbox"> Když chybí titulky, použít Whisper</label>
+              <p class="hint">Vyžaduje doinstalovaný Whisper a ffmpeg. Stáhne zvuk; první spuštění také model. Přepis na CPU může trvat desítky minut.</p>
+              <label for="model">Model Whisperu</label><select id="model"><option value="tiny">Tiny · nejrychlejší</option><option value="base">Base</option><option value="small" selected>Small · vyvážený</option><option value="medium">Medium · přesnější</option><option value="large-v3">Large v3 · nejnáročnější</option></select>
+            </div></details>
+          </fieldset>
+          <button id="analyze" type="submit" class="primary">Přepsat a shrnout <span aria-hidden="true">↗</span></button>
+          <p class="hint ai-note">Přepis se uloží do počítače a odešle do AI přes tvůj Codex. Použijí se limity přihlášeného účtu.</p>
+          <div class="secondary-actions"><button id="transcribe" type="button">Pouze získat přepis</button><button id="list" type="button">Vypsat dostupné titulky</button><button id="cancel" type="button" hidden>Zrušit zpracování</button></div>
+        </form>
+        <div id="connection" class="connection" role="status">Připojení vyžaduje spuštění přes rozšíření ytt.</div>
+        <p id="ai-connection" class="hint">AI využije přihlášení v Codexu; další API klíč není potřeba.</p>
+        <button id="reconnect" class="text-button" type="button">Znovu připojit</button>
+        <details id="setup"><summary>První spuštění a instalace</summary><p><b>Chrome / Chromium:</b> do adresního řádku prohlížeče napiš <b>chrome://extensions</b>. Zapni Režim pro vývojáře, klikni na Načíst rozbalené a vyber složku:</p><pre id="extension-folder">Youtube_To_Transcript/browser/dist/chrome</pre><p>Pokud už je ytt nainstalované, klikni u něj na <b>Obnovit</b>. Potom v nabídce Rozšíření (ikona dílku puzzle) klikni na <b>ytt</b>. Soubor app.html ručně neotvírej.</p><p><b>Lokální nástroj:</b> pokud ještě není nainstalovaný, v adresáři projektu spusť:</p><pre>./install.sh</pre><p>Propoj ho s konkrétním prohlížečem. ID najdeš na kartě ytt na stránce Rozšíření:</p><pre id="install-command">python3 browser/install_host.py chrome ID_ROZSIRENI</pre><p>V Chromiu použij místo chrome hodnotu chromium. Potom v ytt klikni na „Znovu připojit“.</p><p><b>Firefox:</b> na about:debugging#/runtime/this-firefox načti dočasný doplněk browser/dist/firefox/manifest.json a v projektu spusť:</p><pre>python3 browser/install_host.py firefox</pre><p>Pro AI potřebuješ nainstalovaný Codex CLI a přihlášení. V terminálu spusť <b>codex login</b>, pokud ještě nejsi přihlášený. Přepis i shrnutí se automaticky uloží do nové podsložky <b>transcripts/</b> v projektu. Podrobný postup je v <b>browser/README.md</b>.</p></details>
+      </section>
+      <section class="card result" aria-labelledby="result-title">
+        <div class="result-header"><div class="section-heading"><span class="step">02</span><h2 id="result-title">Přepis a shrnutí</h2></div><span id="count" class="count"></span></div>
+        <div id="status" class="status" role="status" aria-live="polite">Připraveno na první video.</div>
+        <div id="result-switch" class="result-switch" role="group" aria-label="Zobrazit výsledek" hidden><button id="show-summary" type="button" aria-pressed="false" disabled>Shrnutí a zpětná vazba</button><button id="show-transcript" type="button" aria-pressed="false" disabled>Celý přepis</button></div>
+        <div id="empty" class="empty"><div class="paper-icon" aria-hidden="true">≡</div><h3>Dva kliky. Jasnější představa.</h3><p>Otevři ytt u videa a klikni na Přepsat a shrnout.<br>Tady najdeš hlavní myšlenky i věcnou zpětnou vazbu.</p></div>
+        <label for="output" class="sr-only">Výsledný text</label><textarea id="output" readonly hidden spellcheck="false"></textarea>
+        <p id="saved" class="saved" hidden></p>
+        <div class="result-actions"><button id="copy" class="primary" type="button" disabled>Kopírovat text</button><button id="download" type="button" disabled>Stáhnout kopii ↓</button></div>
+      </section>
+    </div>
+    <footer>Přepis může obsahovat chyby rozpoznání. Důležitá tvrzení ověř podle původního videa.<br>AI shrnutí vychází z přepisu. Nejde o nezávislé ověření faktů.</footer>
+  </main>
+</body>
+</html>

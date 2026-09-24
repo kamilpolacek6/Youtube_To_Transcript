@@ -1,0 +1,6 @@
+.venv/
+transcripts/
+__pycache__/
+*.pyc
+browser/dist/
+browser/ytt-native

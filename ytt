@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Spousteci obalka - pouzije python z lokalniho .venv.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ ! -x "$DIR/.venv/bin/python" ]; then
+  echo "chyba: chybi .venv - spust nejdriv ./install.sh" >&2
+  exit 1
+fi
+exec "$DIR/.venv/bin/python" "$DIR/ytt.py" "$@"

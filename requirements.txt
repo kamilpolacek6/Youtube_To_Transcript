@@ -1,0 +1,4 @@
+yt-dlp>=2024.1.1
+# umoznuje yt-dlp napodobit realny prohlizec (impersonation) -
+# vyrazne snizuje pocet 403/429 blokaci od YouTube
+curl_cffi>=0.7.0

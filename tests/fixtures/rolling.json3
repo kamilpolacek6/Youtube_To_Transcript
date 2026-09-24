@@ -1,0 +1,5 @@
+{"events":[
+  {"tStartMs":120,"dDurationMs":1720,"segs":[{"utf8":"První věta."}]},
+  {"tStartMs":1840,"dDurationMs":2640,"segs":[{"utf8":"Druhá věta."}]},
+  {"tStartMs":4480,"dDurationMs":2720,"segs":[{"utf8":"Třetí věta."}]}
+]}

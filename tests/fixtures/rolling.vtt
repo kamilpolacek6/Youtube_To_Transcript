@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:01.829 align:start position:0%
+ 
+První<00:00:00.280><c> věta.</c>
+
+00:00:01.829 --> 00:00:01.839 align:start position:0%
+První věta.
+ 
+
+00:00:01.839 --> 00:00:04.470 align:start position:0%
+První věta.
+Druhá<00:00:02.480><c> věta.</c>
+
+00:00:04.470 --> 00:00:04.480 align:start position:0%
+Druhá věta.
+ 
+
+00:00:04.480 --> 00:00:07.190 align:start position:0%
+Druhá věta.
+Třetí<00:00:04.680><c> věta.</c>
+
+00:00:07.190 --> 00:00:07.200 align:start position:0%
+Třetí věta.
+ 
